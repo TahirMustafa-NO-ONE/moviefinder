@@ -51,6 +51,18 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        pink: {
+          50: '#fff0f6',
+          100: '#ffe0ed',
+          200: '#ffc0db',
+          300: '#ff91c4',
+          400: '#ff52a5',
+          500: '#ff006e',
+          600: '#d10058',
+          700: '#a60047',
+          800: '#7a0035',
+          900: '#4d0023',
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

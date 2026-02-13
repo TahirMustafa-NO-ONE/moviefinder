@@ -10,29 +10,42 @@ const TvShowList = () => {
   const { tvShows, totalPages, isLoading } = useTvShowList({ currentPage });
 
   return (
-    <div className="p-3 mb-4">
-      <h1 className="text-4xl font-semibold p-5 py-8">Tv Shows</h1>
-      {isLoading && (
-        <div className="p-10">
-          <LoadingSkeleton />
+    <div className="min-h-screen pt-24 pb-12">
+      <div className="container mx-auto px-5 md:px-10">
+        {/* Section Header */}
+        <div className="mb-8">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
+            TV Shows
+          </h1>
+          <div className="h-1 w-20 bg-gradient-to-r from-pink-600 to-purple-600 rounded"></div>
         </div>
-      )}
-      {!isLoading && (
-        <div className="grid lg:grid-cols-5 md:grid-cols-4 sm:grid-cols-2 gap-y-3">
-          {tvShows?.map((tvShow) => {
-            return (
-              <div key={tvShow.id}>
-                <TvShowCard tvShowResult={tvShow} />
-              </div>
-            );
-          })}
+
+        {isLoading && (
+          <div className="py-10">
+            <LoadingSkeleton />
+          </div>
+        )}
+        
+        {!isLoading && (
+          <div className="movie-grid">
+            {tvShows?.map((tvShow) => {
+              return (
+                <div key={tvShow.id}>
+                  <TvShowCard tvShowResult={tvShow} />
+                </div>
+              );
+            })}
+          </div>
+        )}
+        
+        <div className="mt-12">
+          <PaginationComponent
+            totalPages={totalPages}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+          />
         </div>
-      )}
-      <PaginationComponent
-        totalPages={totalPages}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
-      />
+      </div>
     </div>
   );
 };
